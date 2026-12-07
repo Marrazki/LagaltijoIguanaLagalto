@@ -113,6 +113,18 @@ public class MovimientoPlayer : MonoBehaviour
             if (paso < 0.001f) break;
             if (Physics.Raycast(punta, direccion, out impacto, paso, entorno, Solidos))
             {
+                if (impacto.collider.TryGetComponent<WeakPoint>(out var debil)) //busca el componente tipo WeakPoint (script del p debil) del collider que la lengua ha enganchado, si lo encuentra guarda una variable de tipo WeakPoint con nombre debil
+                {
+                    debil.AlcanzadoPorLengua();
+                    punta = impacto.point;
+                    break; // Sale del bucle de avance y pasa directo a recoger la lengua
+                }
+                if (impacto.collider.GetComponentInParent<EnemyMovement>() != null)
+                {
+                    punta = impacto.point;
+                    break; // La lengua choca, llega hasta impacto.point y se recoge sin tirar
+                }
+
                 yield return Tirar(impacto);
                 break;
             }
