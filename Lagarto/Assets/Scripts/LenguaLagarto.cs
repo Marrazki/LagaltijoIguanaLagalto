@@ -11,6 +11,7 @@ public class LenguaLagarto : MonoBehaviour
     [Min(0.1f)] public float velocidadTiron = 12f;
 
     MovimientoPlayer movimiento;
+    VidaPlayer vida;
     Rigidbody cuerpo;
     Camera camara;
     Vector3 punta;
@@ -22,6 +23,7 @@ public class LenguaLagarto : MonoBehaviour
     void Awake()
     {
         movimiento = GetComponent<MovimientoPlayer>();
+        vida = GetComponent<VidaPlayer>();
         cuerpo = GetComponent<Rigidbody>();
         camara = Camera.main;
         if (!lengua) lengua = GetComponentInChildren<LineRenderer>();
@@ -56,16 +58,22 @@ public class LenguaLagarto : MonoBehaviour
             if (paso < 0.001f) break;
             if (Physics.Raycast(punta, direccion, out impacto, paso, entorno, Solidos))
             {
-                if (impacto.collider.TryGetComponent<WeakPoint>(out var debil)) //busca el componente tipo WeakPoint (script del p debil) del collider que la lengua ha enganchado, si lo encuentra guarda una variable de tipo WeakPoint con nombre debil
+                if (impacto.collider.TryGetComponent<WeakPoint>(out var debil))
                 {
                     debil.AlcanzadoPorLengua();
                     punta = impacto.point;
-                    break; // Sale del bucle de avance y pasa directo a recoger la lengua
+                    break;
                 }
-                if (impacto.collider.GetComponentInParent<EnemyMovement>() != null)
+                if (impacto.collider.CompareTag("Enemigo") || impacto.collider.GetComponentInParent<EnemyMovement>() != null)
+                {
+                    if (vida != null) vida.RecibirDano(1);
+                    punta = impacto.point;
+                    break;
+                }
+                if (impacto.collider.CompareTag("Obstaculo"))
                 {
                     punta = impacto.point;
-                    break; // La lengua choca, llega hasta impacto.point y se recoge sin tirar
+                    break;
                 }
 
                 yield return Tirar(impacto);
