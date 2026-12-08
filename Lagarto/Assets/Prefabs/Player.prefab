@@ -382,6 +382,7 @@ GameObject:
   - component: {fileID: 8093822203082907198}
   - component: {fileID: 6536223394623492969}
   - component: {fileID: 4070595165059543520}
+  - component: {fileID: 8882706646061637116}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -554,7 +555,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovimientoPlayer
   velocidad: 5
   velocidadRotacion: 10
-  velocidadTiron: 12
   fuerzaSalto: 5
 --- !u!114 &4070595165059543520
 MonoBehaviour:
@@ -570,6 +570,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CamaraLagarto
   sensibilidad: 0.14
   distancia: 3.2
+--- !u!114 &8882706646061637116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486089410471016703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f246e001e5682545a33141e8a779d31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LenguaLagarto
+  lengua: {fileID: 7547261455767351135}
+  alcance: 12
+  velocidadLengua: 22
+  velocidadTiron: 12
 --- !u!1 &7392645928338495708
 GameObject:
   m_ObjectHideFlags: 0
