@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,28 +9,21 @@ public class MovimientoPlayer : MonoBehaviour
     public float velocidadRotacion = 10f;
     public float fuerzaSalto = 5f;
 
-    [Header("Lengua")]
-    [Min(0.1f)] public float alcance = 12f;
-    [Min(0.1f)] public float velocidadLengua = 22f;
-    [Min(0.1f)] public float velocidadTiron = 12f;
-
     Rigidbody cuerpo;
     Camera camara;
-    LineRenderer lengua;
-    Vector3 normal = Vector3.up, punta;
+    Vector3 normal = Vector3.up;
     Vector2 entrada;
-    bool apoyado, tirando;
+    bool apoyado;
     float altura, ultimoSalto = -1f;
     int entorno;
-    readonly WaitForFixedUpdate pasoFisico = new WaitForFixedUpdate();
     const QueryTriggerInteraction Solidos = QueryTriggerInteraction.Ignore;
-    Vector3 Boca => lengua.transform.position;
+
+    public bool Acercandose { get; private set; }
 
     void Awake()
     {
         cuerpo = GetComponent<Rigidbody>();
         camara = Camera.main;
-        lengua = GetComponentInChildren<LineRenderer>();
         entorno = ~LayerMask.GetMask("Jugador");
         altura = GetComponent<BoxCollider>().size.y * Mathf.Abs(transform.lossyScale.y) / 2f + 0.015f;
     }
@@ -40,10 +32,15 @@ public class MovimientoPlayer : MonoBehaviour
 
     public void OnSaltar(InputValue valor)
     {
-        if (!valor.isPressed || (!apoyado && !tirando)) return;
+        if (!valor.isPressed || (!apoyado && !Acercandose)) return;
         cuerpo.linearVelocity = Vector3.ProjectOnPlane(cuerpo.linearVelocity, normal) + normal * fuerzaSalto;
         ultimoSalto = Time.time;
-        tirando = false;
+        SoltarSuperficie();
+    }
+
+    public void SoltarSuperficie()
+    {
+        Acercandose = false;
         apoyado = false;
         cuerpo.useGravity = true;
         normal = Vector3.up;
@@ -51,7 +48,7 @@ public class MovimientoPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (tirando || !camara) return;
+        if (Acercandose || !camara) return;
         bool toca = Physics.Raycast(cuerpo.position, -normal, out var suelo, altura + 0.13f, entorno, Solidos);
         apoyado = toca && Vector3.Dot(suelo.normal, normal) > 0.8f
             && Time.time - ultimoSalto > 0.15f && (apoyado || cuerpo.linearVelocity.y <= 0.1f);
@@ -85,96 +82,15 @@ public class MovimientoPlayer : MonoBehaviour
             velocidadRotacion * Mathf.Rad2Deg * Time.fixedDeltaTime));
     }
 
-    public void OnDisparar(InputValue valor)
+    public void AcercarASuperficie(Vector3 punto, Vector3 normalSuperficie, float rapidez)
     {
-        if (!valor.isPressed || !camara || lengua.enabled) return;
-        Cursor.lockState = CursorLockMode.Locked;
-        StartCoroutine(Disparar());
-    }
-
-    IEnumerator Disparar()
-    {
-        lengua.enabled = true;
-        punta = Boca;
-        if (Physics.Linecast(cuerpo.position, punta, out var roce, entorno, Solidos))
-            punta = roce.point + roce.normal * 0.01f;
-
-        // La mira elige la dirección. El impacto se comprueba desde la boca.
-        Ray mira = camara.ViewportPointToRay(new Vector2(0.5f, 0.5f));
-        float distancia = alcance + Vector3.Distance(mira.origin, punta);
-        Vector3 objetivo = Physics.Raycast(mira, out var impacto, distancia, entorno, Solidos)
-            ? impacto.point : mira.GetPoint(distancia);
-        Vector3 direccion = (objetivo - punta).normalized;
-
-        for (float recorrido = 0f; recorrido < alcance;)
-        {
-            float queda = Mathf.Min(alcance - recorrido, alcance - Vector3.Distance(Boca, punta));
-            float paso = Mathf.Min(velocidadLengua * Time.fixedDeltaTime, queda);
-            if (paso < 0.001f) break;
-            if (Physics.Raycast(punta, direccion, out impacto, paso, entorno, Solidos))
-            {
-                if (impacto.collider.TryGetComponent<WeakPoint>(out var debil)) //busca el componente tipo WeakPoint (script del p debil) del collider que la lengua ha enganchado, si lo encuentra guarda una variable de tipo WeakPoint con nombre debil
-                {
-                    debil.AlcanzadoPorLengua();
-                    punta = impacto.point;
-                    break; // Sale del bucle de avance y pasa directo a recoger la lengua
-                }
-                if (impacto.collider.GetComponentInParent<EnemyMovement>() != null)
-                {
-                    punta = impacto.point;
-                    break; // La lengua choca, llega hasta impacto.point y se recoge sin tirar
-                }
-
-                yield return Tirar(impacto);
-                break;
-            }
-            punta += direccion * paso;
-            recorrido += paso;
-            yield return pasoFisico;
-        }
-
-        float largo = Mathf.Min(alcance, Vector3.Distance(punta, Boca));
-        while (largo > 0f)
-        {
-            largo = Mathf.Max(0f, largo - velocidadLengua * Time.fixedDeltaTime);
-            punta = Vector3.MoveTowards(Boca, punta, largo);
-            yield return pasoFisico;
-        }
-        lengua.enabled = false;
-    }
-
-    IEnumerator Tirar(RaycastHit impacto)
-    {
-        Collider superficie = impacto.collider;
-        Vector3 punto = superficie.transform.InverseTransformPoint(impacto.point);
-        Vector3 lado = superficie.transform.InverseTransformDirection(impacto.normal);
-        float limite = Time.time + Vector3.Distance(cuerpo.position, impacto.point) / velocidadTiron + 0.75f;
-        tirando = true;
-        apoyado = false;
+        normal = normalSuperficie;
         cuerpo.useGravity = false;
-        while (tirando && superficie && superficie.enabled && superficie.gameObject.activeInHierarchy && Time.time < limite)
-        {
-            punta = superficie.transform.TransformPoint(punto);
-            normal = superficie.transform.TransformDirection(lado);
-            Vector3 falta = punta + normal * altura - cuerpo.position;
-            Orientar(Vector3.zero);
-            if (falta.magnitude < 0.065f)
-            {
-                apoyado = true;
-                cuerpo.linearVelocity = Vector3.zero;
-                break;
-            }
-            cuerpo.linearVelocity = Vector3.ClampMagnitude(falta / Time.fixedDeltaTime, velocidadTiron);
-            yield return pasoFisico;
-        }
-        tirando = false;
-        if (!apoyado) { normal = Vector3.up; cuerpo.useGravity = true; }
-    }
-
-    void LateUpdate()
-    {
-        if (!lengua.enabled) return;
-        lengua.SetPosition(0, Boca);
-        lengua.SetPosition(1, tirando ? punta : Vector3.MoveTowards(Boca, punta, alcance));
+        Orientar(Vector3.zero);
+        Vector3 falta = punto + normal * altura - cuerpo.position;
+        apoyado = falta.magnitude < 0.065f;
+        Acercandose = !apoyado;
+        cuerpo.linearVelocity = apoyado ? Vector3.zero
+            : Vector3.ClampMagnitude(falta / Time.fixedDeltaTime, rapidez);
     }
 }
