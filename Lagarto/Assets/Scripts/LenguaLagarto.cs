@@ -75,7 +75,11 @@ public class LenguaLagarto : MonoBehaviour
                     punta = impacto.point;
                     break;
                 }
-
+                //if (impacto.collider.TryGetComponent<GrabBox>(out var caja) || (caja = impacto.collider.GetComponentInParent<GrabBox>()) != null)
+                //{
+                //    yield return TraerCaja(impacto, caja);
+                //    yield break;
+                //}
                 yield return Tirar(impacto);
                 break;
             }
@@ -127,4 +131,6 @@ public class LenguaLagarto : MonoBehaviour
         if (lengua) lengua.enabled = false;
         if (movimiento && movimiento.Acercandose) movimiento.SoltarSuperficie();
     }
+
+
 }
