@@ -1,21 +1,16 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class VidaPlayer : MonoBehaviour
 {
-    [Header("Vida")]
-    [Min(1)] public int vidasMaximas = 3;
-    [Min(0f)] public float tiempoInvulnerable = 0.8f;
-
-    [Header("Feedback visual")]
+    public int vidasMaximas = 3;
+    public float tiempoInvulnerable = 0.8f;
     public Color colorDano = Color.red;
-    [Min(0.05f)] public float duracionFlashRojo = 0.2f;
+    public float duracionFlashRojo = 0.2f;
+    public UIVidaCorazones uiCorazones;
 
     public int VidasActuales { get; private set; }
-    public event Action<int, int> OnVidaCambiada;
-    public event Action OnMuerte;
 
     Renderer renderizador;
     Color colorOriginal;
@@ -31,9 +26,13 @@ public class VidaPlayer : MonoBehaviour
         {
             colorOriginal = renderizador.material.color;
         }
-        OnVidaCambiada?.Invoke(VidasActuales, vidasMaximas);
+        if (uiCorazones != null)
+        {
+            uiCorazones.ActualizarCorazones(VidasActuales);
+        }
     }
-
+    
+    //Funcion para recibir daño jugador
     public void RecibirDano(int cantidad = 1)
     {
         if (muerto || cantidad <= 0) return;
@@ -41,14 +40,15 @@ public class VidaPlayer : MonoBehaviour
 
         VidasActuales = Mathf.Max(0, VidasActuales - cantidad);
         finInvulnerabilidad = Time.time + tiempoInvulnerable;
-        Debug.Log($"[VidaPlayer] Daño recibido: -{cantidad} | Vidas: {VidasActuales}/{vidasMaximas}");
-        OnVidaCambiada?.Invoke(VidasActuales, vidasMaximas);
+
+        if (uiCorazones != null)
+        {
+            uiCorazones.ActualizarCorazones(VidasActuales);
+        }
 
         if (VidasActuales <= 0)
         {
             muerto = true;
-            Debug.Log("[VidaPlayer] Jugador sin vidas. Reiniciando nivel...");
-            OnMuerte?.Invoke();
             ReiniciarNivel();
             return;
         }
@@ -73,11 +73,15 @@ public class VidaPlayer : MonoBehaviour
         rutinaFlash = null;
     }
 
+    //Funcion para devolver las vidas al jugador al revivir despues de morir
     public void Curar(int cantidad = 1)
     {
         if (muerto || cantidad <= 0) return;
         VidasActuales = Mathf.Min(vidasMaximas, VidasActuales + cantidad);
-        OnVidaCambiada?.Invoke(VidasActuales, vidasMaximas);
+        if (uiCorazones != null)
+        {
+            uiCorazones.ActualizarCorazones(VidasActuales);
+        }
     }
 
     void ReiniciarNivel()
@@ -85,6 +89,7 @@ public class VidaPlayer : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    //Comproba por tag si el obejto es obstaculo o enemigo
     bool EsEnemigo(GameObject obj)
     {
         return obj.CompareTag("Enemigo") || obj.GetComponentInParent<EnemyMovement>() != null;
@@ -95,7 +100,6 @@ public class VidaPlayer : MonoBehaviour
         if (muerto) return;
         if (EsEnemigo(collision.gameObject))
         {
-            Debug.Log($"[VidaPlayer] Colisión con enemigo: {collision.gameObject.name}");
             RecibirDano(1);
         }
     }
