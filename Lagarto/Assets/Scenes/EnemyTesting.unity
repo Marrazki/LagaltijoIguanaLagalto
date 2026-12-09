@@ -1035,18 +1035,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
-    - target: {fileID: 7649255400109407469, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
-      propertyPath: pA
+    - target: {fileID: 8165958296677106243, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: prefabLaser
       value: 
-      objectReference: {fileID: 696729911}
-    - target: {fileID: 7649255400109407469, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
-      propertyPath: pB
-      value: 
-      objectReference: {fileID: 1634991645}
-    - target: {fileID: 7649255400109407469, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
-      propertyPath: girar
-      value: 1
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 7892645447576884333, guid: d8911b0d8379d474c885e6e9e3225d8d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
