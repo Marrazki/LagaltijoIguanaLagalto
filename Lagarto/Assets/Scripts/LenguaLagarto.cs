@@ -58,25 +58,19 @@ public class LenguaLagarto : MonoBehaviour
             if (paso < 0.001f) break;
             if (Physics.Raycast(punta, direccion, out impacto, paso, entorno, Solidos))
             {
+                punta = impacto.point;
                 if (impacto.collider.TryGetComponent<WeakPoint>(out var debil))
                 {
                     debil.AlcanzadoPorLengua();
-                    punta = impacto.point;
-                    break;
                 }
-                if (impacto.collider.CompareTag("Enemigo") || impacto.collider.GetComponentInParent<EnemyMovement>() != null)
+                else if (impacto.collider.CompareTag("Enemigo") || impacto.collider.GetComponentInParent<EnemyMovement>() != null)
                 {
                     if (vida != null) vida.RecibirDano(1);
-                    punta = impacto.point;
-                    break;
                 }
-                if (impacto.collider.CompareTag("Obstaculo"))
+                else if (impacto.collider.CompareTag("Suelo"))
                 {
-                    punta = impacto.point;
-                    break;
+                    yield return Tirar(impacto);
                 }
-
-                yield return Tirar(impacto);
                 break;
             }
             punta += direccion * paso;
