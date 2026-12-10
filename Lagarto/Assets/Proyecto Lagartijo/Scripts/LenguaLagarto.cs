@@ -144,7 +144,7 @@ public class LenguaLagarto : MonoBehaviour
         {
             punta = daBox.TransformPoint(boxLocalPoint); //La lengua se mantiene pegada a la caja
 
-            Vector3 destinoProxJugador = cuerpo.position + (cuerpo.position - daBox.position).normalized * box.minDist; //Calcula el vector que seguirá la caja
+            Vector3 destinoProxJugador = cuerpo.position + (daBox.position - cuerpo.position).normalized * box.minDist; //Calcula el vector que seguirá la caja
             box.MoverA(destinoProxJugador, Time.fixedDeltaTime); //Se usa moverA para desplazarla 
             
             float actualDist = Vector3.Distance(daBox.position, cuerpo.position); //Distancia que la caja recorre
