@@ -9,6 +9,9 @@ public class MovimientoPlayer : MonoBehaviour
     public float velocidadRotacion = 10f;
     public float fuerzaSalto = 5f;
 
+    [SerializeField] Animator animador;
+    static readonly int Avance = Animator.StringToHash("Avance");
+
     Rigidbody cuerpo;
     Camera camara;
     Vector3 normal = Vector3.up;
@@ -44,6 +47,12 @@ public class MovimientoPlayer : MonoBehaviour
         apoyado = false;
         cuerpo.useGravity = true;
         normal = Vector3.up;
+    }
+
+    void Update()
+    {
+        if (animador)
+            animador.SetFloat(Avance, apoyado && !Acercandose ? entrada.magnitude : 0f, 0.1f, Time.deltaTime);
     }
 
     void FixedUpdate()

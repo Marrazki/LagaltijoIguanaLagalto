@@ -12,7 +12,7 @@ public class VidaPlayer : MonoBehaviour
 
     public int VidasActuales { get; private set; }
 
-    Renderer renderizador;
+    [SerializeField] Renderer renderizador;
     Color colorOriginal;
     Coroutine rutinaFlash;
     float finInvulnerabilidad = -999f;
@@ -21,7 +21,7 @@ public class VidaPlayer : MonoBehaviour
     void Awake()
     {
         VidasActuales = vidasMaximas;
-        renderizador = GetComponentInChildren<MeshRenderer>();
+        if (!renderizador) renderizador = GetComponentInChildren<MeshRenderer>();
         if (renderizador != null && renderizador.material != null)
         {
             colorOriginal = renderizador.material.color;

@@ -1,0 +1,5 @@
+Common frog by Animundo (animundo.app), CC BY 4.0
+https://animundo.app/animals/frog/
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptación para Lagarto: conversión a FBX y textura creada a partir de los colores originales de los vértices.

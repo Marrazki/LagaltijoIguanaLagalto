@@ -6,6 +6,9 @@ using UnityEngine.InputSystem;
 public class LenguaLagarto : MonoBehaviour
 {
     [SerializeField] LineRenderer lengua;
+    [SerializeField] Transform origenBoca;
+    [SerializeField] Animator animador;
+    static readonly int Lenguetazo = Animator.StringToHash("Lenguetazo");
     [Min(0.1f)] public float alcance = 12f;
     [Min(0.1f)] public float velocidadLengua = 22f;
     [Min(0.1f)] public float velocidadTiron = 12f;
@@ -18,7 +21,7 @@ public class LenguaLagarto : MonoBehaviour
     int entorno;
     readonly WaitForFixedUpdate pasoFisico = new WaitForFixedUpdate();
     const QueryTriggerInteraction Solidos = QueryTriggerInteraction.Ignore;
-    Vector3 Boca => lengua.transform.position;
+    Vector3 Boca => origenBoca ? origenBoca.position : lengua.transform.position;
 
     void Awake()
     {
@@ -34,6 +37,7 @@ public class LenguaLagarto : MonoBehaviour
     {
         if (!valor.isPressed || !isActiveAndEnabled || !camara || !lengua || lengua.enabled) return;
         Cursor.lockState = CursorLockMode.Locked;
+        if (animador) animador.SetTrigger(Lenguetazo);
         StartCoroutine(Disparar());
     }
 

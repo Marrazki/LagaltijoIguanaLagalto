@@ -1,10 +1,16 @@
+using TMPro;
 using UnityEngine;
 
 public class UIVidaCorazones : MonoBehaviour
 {
     public GameObject[] corazones;
+    public TextMeshProUGUI textoEnemigos;
 
-    // Actualiza los corazones segun las vidas actuales
+    void Update()
+    {
+        ActualizarTextoEnemigos();
+    }
+
     public void ActualizarCorazones(int vidasActuales)
     {
         if (corazones == null) return;
@@ -16,5 +22,13 @@ public class UIVidaCorazones : MonoBehaviour
                 corazones[i].SetActive(i < vidasActuales);
             }
         }
+    }
+
+    public void ActualizarTextoEnemigos()
+    {
+        if (textoEnemigos == null) return;
+
+        int enemigosRestantes = FindObjectsByType<EnemyMovement>(FindObjectsSortMode.None).Length;
+        textoEnemigos.text = "Enemigos restantes: " + enemigosRestantes;
     }
 }
