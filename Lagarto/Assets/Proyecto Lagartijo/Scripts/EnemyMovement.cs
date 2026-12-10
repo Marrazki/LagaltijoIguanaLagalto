@@ -8,6 +8,13 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     public float vel = 3f;
     public float margenLlegada = 0.05f; //Margen sobre el cual llega a A o B para que cambie de dirección
     public bool girar = true; //Orienta al enemigo cuando cambia de dirección
+
+    [Header("Detección del jugador")]
+    [Min(0f)] public float distanciaDeteccion = 5f;
+
+    GameObject jugador;
+    Vector3 posicionDetectada;
+    bool yendoAPosicionDetectada;
      
     Transform objActual; //Tras llegar a A/B, fijará el otro punto como objetivo para ir hacia él
     bool derrotado; 
@@ -15,26 +22,47 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     void Start()
     {
         objActual = pB; //Empieza en A y va hacia B
+        jugador = GameObject.FindWithTag("Player");
     }
 
     void FixedUpdate()
     {
-        if (derrotado || !pA || !pB || !objActual) return; 
+        if (derrotado) return;
 
-        // Mantiene la altura actual (Y) del enemigo para seguir una línea sobre el suelo
-        // Calcula el destino al que el enemigo tiene que ir en base a A y B, y el desplazamiento que tiene que seguir.
-        Vector3 destino = new Vector3(objActual.position.x, transform.position.y, objActual.position.z);
+        if (!yendoAPosicionDetectada && jugador != null &&
+            Vector3.Distance(transform.position, jugador.transform.position) <= distanciaDeteccion)
+        {
+            // Guarda dónde estaba el jugador en este momento.
+            posicionDetectada = jugador.transform.position;
+            yendoAPosicionDetectada = true;
+        }
+
+        Vector3 destino;
+        if (yendoAPosicionDetectada)
+        {
+            destino = posicionDetectada;
+        }
+        else
+        {
+            if (!pA || !pB || !objActual) return;
+            destino = objActual.position;
+        }
+        destino.y = transform.position.y; // El enemigo se mueve sobre el suelo.
         Vector3 desplazamiento = destino - transform.position;
 
-        if (desplazamiento.magnitude <= margenLlegada) //Si llega al destino
+        if (!yendoAPosicionDetectada && desplazamiento.magnitude <= margenLlegada)
         {
             objActual = (objActual == pA) ? pB : pA; //Alterna este destino al punto opuesto (de A a B o de B a A)
             return;
         }
 
-        Vector3 direccion = desplazamiento.normalized; //Se normaliza el vector de desplazamiento para sacar la dir de movimiento que el enemigo seguirá pa siempre
-        Vector3 siguientePos = transform.position + direccion * (vel * Time.fixedDeltaTime); 
-        transform.position = siguientePos; //Calcula el movimiento por cada frame, sacando la pos siguiente en cada uno y moviéndolo allí
+        Vector3 direccion = desplazamiento.normalized;
+        transform.position = Vector3.MoveTowards(transform.position, destino, vel * Time.fixedDeltaTime);
+
+        if (yendoAPosicionDetectada && transform.position == destino)
+        {
+            yendoAPosicionDetectada = false; // Al llegar, puede volver a detectar al jugador.
+        }
 
         if (girar && direccion.sqrMagnitude > 0.0001f) //Función que rota al enemigo (si puede girar y la magn. del vector a la 2 es mayor que 0.0001)
         {

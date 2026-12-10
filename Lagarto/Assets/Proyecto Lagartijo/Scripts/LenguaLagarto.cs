@@ -75,11 +75,7 @@ public class LenguaLagarto : MonoBehaviour
                     punta = impacto.point;
                     break;
                 }
-                if (impacto.collider.TryGetComponent<GrabBox>(out var caja) || (caja = impacto.collider.GetComponentInParent<GrabBox>()) != null)
-                {
-                    yield return TraerCaja(impacto, caja);
-                    yield break;
-                }
+
                 yield return Tirar(impacto);
                 break;
             }
@@ -130,40 +126,5 @@ public class LenguaLagarto : MonoBehaviour
         StopAllCoroutines();
         if (lengua) lengua.enabled = false;
         if (movimiento && movimiento.Acercandose) movimiento.SoltarSuperficie();
-    }
-
-    public IEnumerator TraerCaja(RaycastHit impact, GrabBox box)
-    {
-        Transform daBox = box.transform;
-        Vector3 boxLocalPoint = daBox.InverseTransformPoint(impact.point); //Guarda la posición de la caja en la que se engancha la lengua
-        float limit = Time.time + 2.5f; //Si algo bloquea el trayecto no se atasca (en forma de timer)
-
-        box.EmpezarAtraer(); //Comienza la atracción
-
-        while (box && box.gameObject.activeInHierarchy && Time.time < limit) //Mientras la caja exista y el timer no llegue a limit
-        {
-            punta = daBox.TransformPoint(boxLocalPoint); //La lengua se mantiene pegada a la caja
-
-            Vector3 destinoProxJugador = cuerpo.position + (cuerpo.position - daBox.position).normalized * box.minDist; //Calcula el vector que seguirá la caja
-            box.MoverA(destinoProxJugador, Time.fixedDeltaTime); //Se usa moverA para desplazarla 
-            
-            float actualDist = Vector3.Distance(daBox.position, cuerpo.position); //Distancia que la caja recorre
-            float largoQueQueda = Vector3.Distance(punta, Boca); //Distancia que va disminuyendo conforme la caja llega
-
-            if (actualDist <= box.minDist + 0.1f || largoQueQueda <= 0.15f) break; //Si las distancias son mayores que estos mínimos, rompe el bucle
-            yield return pasoFisico; //Espera al siguiente paso de física y sigue por la sig línea
-        }
-
-        box.Soltar(); //La caja llega al destino: se detiene
-
-        float largo = Mathf.Min(alcance, Vector3.Distance(punta, Boca)); //Mide el largo de la lengua una vez suelta la caja
-        while (largo > 0f) //Si es más que 0
-        {
-            largo = Mathf.Max(0f, largo - velocidadLengua * Time.fixedDeltaTime); //Se recalcula el largo según el tiempo
-            punta = Vector3.MoveTowards(Boca, punta, largo); //La va recogiendo
-            yield return pasoFisico; //Y espera al sig paso
-        }
-
-        lengua.enabled = false; //Desactiva la lengua
     }
 }

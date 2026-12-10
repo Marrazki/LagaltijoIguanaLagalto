@@ -6,7 +6,6 @@ TagManager:
   tags:
   - Enemigo
   - Obstaculo
-  - Suelo
   layers:
   - Default
   - TransparentFX
