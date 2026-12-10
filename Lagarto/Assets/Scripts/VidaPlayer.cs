@@ -107,4 +107,12 @@ public class VidaPlayer : MonoBehaviour
             renderizador.material.color = colorOriginal;
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("LASER"))
+        {
+            RecibirDano(1);
+            Debug.Log("PEIOLASERDANO");
+        }
+    }
 }

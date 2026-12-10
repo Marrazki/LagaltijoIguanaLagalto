@@ -275,7 +275,6 @@ GameObject:
   - component: {fileID: 5893512626220251641}
   - component: {fileID: 1269491598162794830}
   - component: {fileID: 8589946756620717310}
-  - component: {fileID: 3135683230913613599}
   m_Layer: 0
   m_Name: palo
   m_TagString: Untagged
@@ -355,29 +354,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &3135683230913613599
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3670661481943279636}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &6904972741465634075
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,7 +365,6 @@ GameObject:
   - component: {fileID: 5713203542780908004}
   - component: {fileID: 8413560255576224599}
   - component: {fileID: 4447550386321884001}
-  - component: {fileID: 4808777891906177160}
   m_Layer: 0
   m_Name: palo (1)
   m_TagString: Untagged
@@ -469,29 +444,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &4808777891906177160
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6904972741465634075}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &8726670488461438321
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,7 +492,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -559,6 +511,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDisparo
   disparoPunto: {fileID: 5713203542780908004}
-  prefabLaser: {fileID: 0}
+  prefabLaser: {fileID: 7892645447576884333, guid: d8911b0d8379d474c885e6e9e3225d8d, type: 3}
   player: {fileID: 6606165237000996347, guid: 5811866b176f913439cc2d457976400d, type: 3}
   velocidadLaser: 10
+  tiempoDisparo: 2

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemigo
   - Obstaculo
+  - LASER
   layers:
   - Default
   - TransparentFX
