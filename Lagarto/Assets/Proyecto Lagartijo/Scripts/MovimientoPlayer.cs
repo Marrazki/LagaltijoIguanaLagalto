@@ -73,7 +73,7 @@ public class MovimientoPlayer : MonoBehaviour
         }
         Orientar(paso);
     }
-
+                                                        
     void Orientar(Vector3 frente)
     {
         if (frente.sqrMagnitude < 0.001f)
@@ -81,7 +81,7 @@ public class MovimientoPlayer : MonoBehaviour
         cuerpo.MoveRotation(Quaternion.RotateTowards(cuerpo.rotation, Quaternion.LookRotation(frente, normal),
             velocidadRotacion * Mathf.Rad2Deg * Time.fixedDeltaTime));
     }
-
+    
     public void AcercarASuperficie(Vector3 punto, Vector3 normalSuperficie, float rapidez)
     {
         normal = normalSuperficie;

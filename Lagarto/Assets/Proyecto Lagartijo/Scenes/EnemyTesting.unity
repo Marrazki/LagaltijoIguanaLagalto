@@ -1476,6 +1476,10 @@ PrefabInstance:
       propertyPath: girar
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7649255400109407469, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: distanciaDeteccion
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
