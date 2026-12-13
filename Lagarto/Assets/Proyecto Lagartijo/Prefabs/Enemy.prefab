@@ -136,6 +136,7 @@ MonoBehaviour:
   vel: 0.75
   margenLlegada: 0.05
   girar: 1
+  distanciaDeteccion: 5
 --- !u!1 &2982824279918106826
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,6 +560,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDisparo
   disparoPunto: {fileID: 5713203542780908004}
-  prefabLaser: {fileID: 0}
+  prefabLaser: {fileID: 7892645447576884333, guid: d8911b0d8379d474c885e6e9e3225d8d, type: 3}
   player: {fileID: 6606165237000996347, guid: 5811866b176f913439cc2d457976400d, type: 3}
   velocidadLaser: 10
+  tiempoDisparo: 2

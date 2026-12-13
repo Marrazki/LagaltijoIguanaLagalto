@@ -6,6 +6,7 @@ public class VidaPlayer : MonoBehaviour
 {
     public int vidasMaximas = 3;
     public float tiempoInvulnerable = 0.8f;
+    public float alturaVacio = -10f;
     public Color colorDano = Color.red;
     public float duracionFlashRojo = 0.2f;
     public UIVidaCorazones uiCorazones;
@@ -31,7 +32,23 @@ public class VidaPlayer : MonoBehaviour
             uiCorazones.ActualizarCorazones(VidasActuales);
         }
     }
-    
+
+    void Update()
+    {
+        if (muerto) return;
+
+        if (transform.position.y <= alturaVacio)
+        {
+            muerto = true;
+            VidasActuales = 0;
+            if (uiCorazones != null)
+            {
+                uiCorazones.ActualizarCorazones(VidasActuales);
+            }
+            ReiniciarNivel();
+        }
+    }
+
     //Funcion para recibir daño jugador
     public void RecibirDano(int cantidad = 1)
     {
