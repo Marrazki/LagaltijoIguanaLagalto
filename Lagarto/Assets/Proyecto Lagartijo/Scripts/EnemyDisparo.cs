@@ -6,20 +6,23 @@ public class EnemyDisparo : MonoBehaviour
 {
     public Transform disparoPunto;
     public GameObject prefabLaser;
-    public Transform player;
+    public GameObject player;
     public float velocidadLaser = 3;
     public float tiempoDisparo = 2;
     private Coroutine rutinaDisparo;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-
+    private void Start()
+    {
+        player = GameObject.Find("Player");
+    }
     public void Disparo()
     {
         Debug.Log("SHOOT");
-        Vector3 direccion = (player.position - disparoPunto.position).normalized;
+        Vector3 direccion = (player.transform.position - disparoPunto.position).normalized;
         GameObject laser = Instantiate(prefabLaser, disparoPunto.position, Quaternion.LookRotation(direccion));
         laser.GetComponent<Rigidbody>().linearVelocity = direccion * velocidadLaser;
 
-        Debug.Log(player.position);
+        Debug.Log(player.transform.position);
         Debug.Log(direccion);
     }
 private void OnTriggerEnter(Collider other)
