@@ -1180,8 +1180,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1864103391}
   serializedVersion: 5
-  m_Mass: 5
-  m_LinearDamping: 0
+  m_Mass: 1000
+  m_LinearDamping: 0.1
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -1299,13 +1299,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1864103391}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbc1097533c1ee047b468fd77b0c91ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabBox
-  velAtraccion: 1
-  minDist: 2
+  velAtraccion: 6
+  minDist: 1
   amortSoltar: 0.4
 --- !u!1 &1979103799
 GameObject:

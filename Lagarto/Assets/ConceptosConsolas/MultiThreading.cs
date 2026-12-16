@@ -9,19 +9,25 @@ public class ExerciseFive : MonoBehaviour
 {
     [SerializeField] int iterationNum;
     float[] results;
+    float[] updatedResults;
     private void Awake()
     {
-        results = new float[iterationNum];
+        for (int i = 0; i < iterationNum; i++)
+        {
+            results[i] = Random.Range(1, 999);
+        }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public async void OnClick()
+    public async void OnBGExecute()
     {
+        
         double parallelTemp = await Task.Run(() =>
         {
             Stopwatch sw = Stopwatch.StartNew();
             Parallel.For(1, iterationNum, (i) =>
             {
-                //results[i] = ej1.ResolveOperation(i);
+                float numero = (-i + (Mathf.Sqrt(i * i - 4 * iterationNum * Random.Range(1, 5)) / 2 * iterationNum));
+                updatedResults[i] = results[i] + numero;
                 UnityEngine.Debug.Log($"Bucle paralelo con índice {i.ToString()} y valor {results[i]}");
             });
             sw.Stop();
@@ -33,8 +39,9 @@ public class ExerciseFive : MonoBehaviour
             Stopwatch sw = Stopwatch.StartNew();
             for (int i = 0; i < iterationNum; i++)
             {
-                //results[i] = ej1.ResolveOperation(i);
-                UnityEngine.Debug.Log($"Bucle normal con índice {i.ToString()} y valor {results[i]}");
+                float numero = (-i + (Mathf.Sqrt(i * i - 4 * iterationNum * Random.Range(1, 5)) / 2 * iterationNum));
+                updatedResults[i] = results[i] + numero;
+                UnityEngine.Debug.Log($"Bucle normal con índice {i.ToString()} y valor {updatedResults[i]}");
             }
             sw.Stop();
             return sw.ElapsedMilliseconds;
