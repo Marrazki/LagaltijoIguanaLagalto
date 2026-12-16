@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public class Botones : MonoBehaviour
+{
+    //Al darle al boton jugar llevar a escena main
+    public void Jugar()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Main");
+    }
+
+    //Al darle al boton salir cerrar el juego
+    public void Salir()
+    {
+        Application.Quit();
+    }
+}
