@@ -1153,7 +1153,7 @@ PrefabInstance:
     - target: {fileID: 8165958296677106243, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: prefabLaser
       value: 
-      objectReference: {fileID: 7892645447576884333, guid: d8911b0d8379d474c885e6e9e3225d8d, type: 3}
+      objectReference: {fileID: 4401319544912254678, guid: 0586f7fe311349c4c9f511d9be3f3f0c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1207,10 +1207,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1408994538795945983, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_Name
       value: Enemy (1)
@@ -1227,10 +1223,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1156483422}
-    - target: {fileID: 8165958296677106243, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
-      propertyPath: prefabLaser
-      value: 
-      objectReference: {fileID: 7892645447576884333, guid: d8911b0d8379d474c885e6e9e3225d8d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6166,9 +6158,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1670750865597670911, guid: 5811866b176f913439cc2d457976400d, type: 3}
+      propertyPath: m_Constraints
+      value: 112
+      objectReference: {fileID: 0}
+    - target: {fileID: 1670750865597670911, guid: 5811866b176f913439cc2d457976400d, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3486089410471016703, guid: 5811866b176f913439cc2d457976400d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536223394623492969, guid: 5811866b176f913439cc2d457976400d, type: 3}
+      propertyPath: fuerzaSalto
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6606165237000996347, guid: 5811866b176f913439cc2d457976400d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6214,6 +6218,10 @@ PrefabInstance:
       propertyPath: uiCorazones
       value: 
       objectReference: {fileID: 1400948851}
+    - target: {fileID: 8955257488436944915, guid: 5811866b176f913439cc2d457976400d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
