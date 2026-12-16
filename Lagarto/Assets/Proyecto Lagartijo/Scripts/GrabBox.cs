@@ -20,31 +20,32 @@ public class GrabBox : MonoBehaviour
         esAtraida = true; //Cuando enganchemos la lengua, esto pasa a true
     }
 
-    public void MoverA(Vector3 posJugador, float dt) //Función que atrae la caja (usando la posición del player y un deltaTime)
+    public void MoverA(Vector3 posicionJugador, float dt)
     {
-        if (!esAtraida) return; //Si no atrae, sale de la función
+        if (!esAtraida) return;
 
-        Vector3 ADestino = posJugador - transform.position; //Se calcula el vector de destino, restando la pos del jugador y la posición de la caja
-        float dist = ADestino.magnitude; //Para la distancia, se obtiene el modulo
+        float pasoSeguro = Mathf.Clamp(dt, 0f, 0.05f);
 
-        if (dist <= minDist)
+        Vector3 planoOrigen = new Vector3(transform.position.x, 0f, transform.position.z);
+        Vector3 planoJugador = new Vector3(posicionJugador.x, 0f, posicionJugador.z);
+        Vector3 toPlayer = planoJugador - planoOrigen;
+        float distancia = toPlayer.magnitude;
+
+        if (distancia <= minDist) return;
+
+        Vector3 direccion = toPlayer / distancia;
+        float paso = Mathf.Min(velAtraccion * pasoSeguro, distancia - minDist);
+        Vector3 nuevaPos = transform.position + direccion * paso;
+
+        if (rb && rb.isKinematic)
         {
-            rb.linearVelocity = Vector3.zero; //Si la caja está más lejos no lo atrae
-            return;
-        }
-
-        Vector3 dir = ADestino / dist; //Si hay distancia, se calcula un vector de dirección con módulo distancia
-        Vector3 posNueva = transform.position + dir * Mathf.Min(velAtraccion * dt, dist - minDist); //Recalcula la posNueva cada frame, con un avance máximo sin superar dist - minDist
-
-        if(rb.isKinematic)
-        {
-            transform.position = posNueva; //Se mueve normal si la caja es Kinematic (no tiene gravedad ni rota)
-        }
+            rb.MovePosition(nuevaPos);
+        }    
         else
         {
-            Vector3 velOptima = (posNueva - transform.position) / Mathf.Max(dt * 0.00001f); //En caso de no serlo, se le aplica la velocidad dividiendo la dist recorrida en el dt dado
-            rb.linearVelocity = velOptima;
+            transform.position = nuevaPos;
         }
+            
     }
 
     public void Soltar()
@@ -52,6 +53,10 @@ public class GrabBox : MonoBehaviour
         if (!esAtraida) return; //Sale de la función cuando no atrae, una vez se ejecute esAtraida pasa a false
         esAtraida = false;
 
+        if (!rb) return;
+        rb.isKinematic = false;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
         if (!rb.isKinematic) //En caso de no ser Kinematic, a la linearVelocity (calculada de antes) se le aplica el amortiguador
         {
             rb.linearVelocity *= (1f - amortSoltar);

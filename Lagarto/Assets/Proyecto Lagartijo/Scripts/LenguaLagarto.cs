@@ -140,7 +140,7 @@ public class LenguaLagarto : MonoBehaviour
     {
         Transform daBox = box.transform;
         Vector3 boxLocalPoint = daBox.InverseTransformPoint(impact.point); //Guarda la posición de la caja en la que se engancha la lengua
-        float limit = Time.time + 2.5f; //Si algo bloquea el trayecto no se atasca (en forma de timer)
+        float limit = Time.time + 1.5f; //Si algo bloquea el trayecto no se atasca (en forma de timer)
 
         box.EmpezarAtraer(); //Comienza la atracción
 
