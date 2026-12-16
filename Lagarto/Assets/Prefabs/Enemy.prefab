@@ -512,6 +512,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDisparo
   disparoPunto: {fileID: 5713203542780908004}
   prefabLaser: {fileID: 4401319544912254678, guid: 0fc29ba6b3c032a4b9c85d23822e20ca, type: 3}
-  player: {fileID: 0}
+  player: {fileID: 6606165237000996347, guid: 5811866b176f913439cc2d457976400d, type: 3}
   velocidadLaser: 3
   tiempoDisparo: 2
