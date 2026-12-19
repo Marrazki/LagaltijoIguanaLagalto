@@ -17,13 +17,9 @@ public class EnemyDisparo : MonoBehaviour
     }
     public void Disparo()
     {
-        Debug.Log("SHOOT");
         Vector3 direccion = (player.transform.position - disparoPunto.position).normalized;
         GameObject laser = Instantiate(prefabLaser, disparoPunto.position, Quaternion.LookRotation(direccion));
         laser.GetComponent<Rigidbody>().linearVelocity = direccion * velocidadLaser;
-
-        Debug.Log(player.transform.position);
-        Debug.Log(direccion);
     }
 private void OnTriggerEnter(Collider other)
     {

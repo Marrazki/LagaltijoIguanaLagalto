@@ -115,7 +115,7 @@ public class VidaPlayer : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (muerto) return;
-        if (EsEnemigo(collision.gameObject))
+        if (EsEnemigo(collision.gameObject) || (collision.gameObject.CompareTag("LASER")))
         {
             RecibirDano(1);
         }
@@ -126,14 +126,6 @@ public class VidaPlayer : MonoBehaviour
         if (renderizador != null && renderizador.material != null)
         {
             renderizador.material.color = colorOriginal;
-        }
-    }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("LASER"))
-        {
-            RecibirDano(1);
-            Debug.Log("PEIOLASERDANO");
         }
     }
 }

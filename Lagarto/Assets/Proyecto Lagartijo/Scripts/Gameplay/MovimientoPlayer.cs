@@ -31,7 +31,16 @@ public class MovimientoPlayer : MonoBehaviour
         altura = GetComponent<BoxCollider>().size.y * Mathf.Abs(transform.lossyScale.y) / 2f + 0.015f;
     }
 
-    public void OnMoveTeclado(InputValue valor) => entrada = Vector2.ClampMagnitude(valor.Get<Vector2>(), 1f);
+    public void OnMoveTeclado(InputValue valor)
+    {
+        entrada = Vector2.ClampMagnitude(valor.Get<Vector2>(), 1f);
+        if (entrada.x > 0)
+            animador.SetFloat("Avance", entrada.x);
+        else
+            animador.SetFloat("Avance", entrada.y);
+
+
+    }
 
     public void OnSaltar(InputValue valor)
     {
