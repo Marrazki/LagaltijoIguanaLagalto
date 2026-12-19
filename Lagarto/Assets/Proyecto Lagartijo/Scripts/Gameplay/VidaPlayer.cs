@@ -9,7 +9,7 @@ public class VidaPlayer : MonoBehaviour
     public float alturaVacio = -10f;
     public Color colorDano = Color.red;
     public float duracionFlashRojo = 0.2f;
-    public UIVidaCorazones uiCorazones;
+    public UIVidaCoras uiCorazones;
 
     public int VidasActuales { get; private set; }
 

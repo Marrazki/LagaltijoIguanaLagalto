@@ -1,10 +1,11 @@
 using TMPro;
 using UnityEngine;
 
-public class UIVidaCorazones : MonoBehaviour
+public class UIVidaCoras : MonoBehaviour
 {
     public GameObject[] corazones;
     public TextMeshProUGUI textoEnemigos;
+    public GameObject puertaFinal;
 
     void Update()
     {
@@ -26,9 +27,23 @@ public class UIVidaCorazones : MonoBehaviour
 
     public void ActualizarTextoEnemigos()
     {
-        if (textoEnemigos == null) return;
-
         int enemigosRestantes = FindObjectsByType<EnemyMovement>(FindObjectsSortMode.None).Length;
-        textoEnemigos.text = "Enemigos restantes: " + enemigosRestantes;
+
+        if (textoEnemigos != null)
+        {
+            if (enemigosRestantes == 0)
+            {
+                textoEnemigos.text = "HAS GANADO (ve a la salida)";
+            }
+            else
+            {
+                textoEnemigos.text = "Enemigos restantes: " + enemigosRestantes;
+            }
+        }
+
+        if (puertaFinal != null)
+        {
+            puertaFinal.SetActive(enemigosRestantes == 0);
+        }
     }
 }

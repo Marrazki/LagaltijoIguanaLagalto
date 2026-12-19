@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo mata si la variable "derrotado" se activa (la forma de matarlo se maneja en otro script)
 {
-    [Header("Recorrido sobre el suelo")] 
+    [Header("Recorrido sobre el suelo")]
     public Transform pA; //El enemigo se mueve en una línea recta de extremos A y B, con vel x, yendo y volviendo cada vez.
     public Transform pB;
     public float vel = 3f;
@@ -12,12 +12,15 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     [Header("Detección del jugador")]
     [Min(0f)] public float distanciaDeteccion = 5f;
 
+    [Header("Puntos débiles")]
+    [Min(1)] public int weakPointsRestantes = 1;
+
     GameObject jugador;
     Vector3 posicionDetectada;
     bool yendoAPosicionDetectada;
-     
+
     Transform objActual; //Tras llegar a A/B, fijará el otro punto como objetivo para ir hacia él
-    bool derrotado; 
+    bool derrotado;
 
     void Start()
     {
@@ -68,6 +71,16 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
         {
             Quaternion rotacionDeseada = Quaternion.LookRotation(direccion, Vector3.up); //Guarda una rotación hacia dirección con Y como eje de giro
             transform.rotation = Quaternion.RotateTowards(transform.rotation, rotacionDeseada, 720f * Time.fixedDeltaTime); //Rota desde la rot actual a la deseada en 720º/s como minimo
+        }
+    }
+
+    public void RegistrarGolpeWeakPoint()
+    {
+        if (derrotado) return;
+        weakPointsRestantes--;
+        if (weakPointsRestantes <= 0)
+        {
+            Derrotar();
         }
     }
 
