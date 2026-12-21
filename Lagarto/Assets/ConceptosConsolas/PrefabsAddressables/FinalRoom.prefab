@@ -6975,6 +6975,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 565187701287639202}
+  - component: {fileID: 6930294789604667106}
   m_Layer: 0
   m_Name: FinalRoom
   m_TagString: Untagged
@@ -7022,6 +7023,19 @@ Transform:
   - {fileID: 9070325961347817069}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6930294789604667106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4847497901840211446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a4002800ff556c4aa4f63f5f6b2f698, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinalRoomManager
+  enemyTag: EnemigoFinal
 --- !u!1 &5272351901230029967
 GameObject:
   m_ObjectHideFlags: 0
@@ -20103,6 +20117,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: m_TagString
+      value: EnemigoFinal
+      objectReference: {fileID: 0}
     - target: {fileID: 5969402382268126475, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -20168,6 +20186,10 @@ PrefabInstance:
     - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_Name
       value: Enemy (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: m_TagString
+      value: EnemigoFinal
       objectReference: {fileID: 0}
     - target: {fileID: 5969402382268126475, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_IsTrigger
@@ -20235,6 +20257,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: m_TagString
+      value: EnemigoFinal
+      objectReference: {fileID: 0}
     - target: {fileID: 5969402382268126475, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -20300,6 +20326,10 @@ PrefabInstance:
     - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_Name
       value: Enemy (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: m_TagString
+      value: EnemigoFinal
       objectReference: {fileID: 0}
     - target: {fileID: 5969402382268126475, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_IsTrigger
@@ -20514,6 +20544,10 @@ PrefabInstance:
     - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_Name
       value: Enemy (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562323913053084384, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
+      propertyPath: m_TagString
+      value: EnemigoFinal
       objectReference: {fileID: 0}
     - target: {fileID: 5969402382268126475, guid: 9ab201536ca25f44e8d649f3c47f296d, type: 3}
       propertyPath: m_IsTrigger

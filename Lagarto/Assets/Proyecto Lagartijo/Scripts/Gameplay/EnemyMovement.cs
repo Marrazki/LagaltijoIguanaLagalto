@@ -8,7 +8,6 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     public float vel = 3f;
     public float margenLlegada = 0.05f; //Margen sobre el cual llega a A o B para que cambie de dirección
     public bool girar = true; //Orienta al enemigo cuando cambia de dirección
-
     [Header("Detección del jugador")]
     [Min(0f)] public float distanciaDeteccion = 5f;
 
@@ -87,10 +86,21 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     public void Derrotar() //Función que mata a nuestro enemigo
     {
         if (derrotado) return; //Necesita condiciones externas del script de punto débil
-        derrotado = true; //Derrotado pasa a verdad
 
+        FinalRoomManager room = GetComponentInParent<FinalRoomManager>();
+        AddressableStreamer streamer = FindObjectOfType<AddressableStreamer>();
+
+        if (streamer != null && room != null)
+        {
+            streamer.MarkEnemyDead(room.gameObject, gameObject.name);
+        }
+
+        if (room != null)
+        {
+            room.OnEnemyDied();
+        }
         //Y el enemigo c muere :v
-        Destroy(gameObject);
+        Destroy(gameObject); 
     }
 
     void OnDrawGizmos() //Esta función solo sirve para ver como se mueve un enemigo en la escena, no el juego

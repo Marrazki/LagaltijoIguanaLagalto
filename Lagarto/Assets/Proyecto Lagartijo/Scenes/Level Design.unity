@@ -7066,8 +7066,10 @@ MonoBehaviour:
   chunks:
   - addressableKey: FinalRoomAddressable
     worldPosition: {x: -69.41698, y: 28.9, z: 29.50826}
+    roomCleared: 0
     spawnedInstance: {fileID: 0}
     isLoading: 0
+  enemyTag: EnemigoFinal
 --- !u!4 &1896045676
 Transform:
   m_ObjectHideFlags: 0

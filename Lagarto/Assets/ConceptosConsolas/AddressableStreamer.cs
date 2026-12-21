@@ -10,7 +10,8 @@ public class AddressableStreamer : MonoBehaviour
     {
         public string addressableKey;
         public Vector3 worldPosition;
-
+        public bool roomCleared = false;
+        public List<string> deadEnemyIds = new List<string>(); // IDs muertos en esta sala
 
         [HideInInspector] public GameObject spawnedInstance;
         [HideInInspector] public bool isLoading = false;
@@ -19,6 +20,7 @@ public class AddressableStreamer : MonoBehaviour
     [Header("Configuración")]
     public Transform playerTransform;
     public float loadDistance = 100f;
+    public string enemyTag = "EnemigoFinal";
     public List<ChunkInfo> chunks = new List<ChunkInfo>();
 
     void Update()
@@ -29,23 +31,15 @@ public class AddressableStreamer : MonoBehaviour
         {
             float distance = Vector3.Distance(playerTransform.position, chunk.worldPosition);
 
-            // Si el jugador está dentro del rango
             if (distance <= loadDistance)
             {
-                // Si no está cargado ni cargándose, lo cargamos
                 if (chunk.spawnedInstance == null && !chunk.isLoading)
-                {
                     LoadChunk(chunk);
-                }
             }
-            // Si el jugador se alejó del rango
             else
             {
-                // Si ya está cargado, lo descargamos
                 if (chunk.spawnedInstance != null)
-                {
                     UnloadChunk(chunk);
-                }
             }
         }
     }
@@ -54,7 +48,6 @@ public class AddressableStreamer : MonoBehaviour
     {
         chunk.isLoading = true;
 
-        // Carga asíncrona del Addressable
         AsyncOperationHandle<GameObject> handle = Addressables.InstantiateAsync(chunk.addressableKey, chunk.worldPosition, Quaternion.identity);
 
         handle.Completed += operation =>
@@ -63,15 +56,75 @@ public class AddressableStreamer : MonoBehaviour
             if (operation.Status == AsyncOperationStatus.Succeeded)
             {
                 chunk.spawnedInstance = operation.Result;
+
+                if (chunk.roomCleared)
+                {
+                    var room = chunk.spawnedInstance.GetComponent<FinalRoomManager>();
+                    if (room != null) room.enabled = false;
+                    RemoveEnemies(chunk.spawnedInstance);
+                }
+                else
+                {
+                    ApplyDeadEnemies(chunk);
+                }
             }
         };
+    }
+
+    void ApplyDeadEnemies(ChunkInfo chunk)
+    {
+        if (chunk.deadEnemyIds == null || chunk.deadEnemyIds.Count == 0) return;
+
+        foreach (Transform child in chunk.spawnedInstance.GetComponentsInChildren<Transform>(true))
+        {
+            if (child != null && child.CompareTag(enemyTag) && chunk.deadEnemyIds.Contains(child.name))
+            {
+                Destroy(child.gameObject);
+            }
+        }
+    }
+
+    public void MarkEnemyDead(GameObject chunkInstance, string enemyId)
+    {
+        foreach (var chunk in chunks)
+        {
+            if (chunk.spawnedInstance == chunkInstance)
+            {
+                if (!chunk.deadEnemyIds.Contains(enemyId))
+                {
+                    chunk.deadEnemyIds.Add(enemyId);
+                    break;
+                }
+            }
+        }
+    }
+
+    public void MarkChunkCleared(GameObject chunkInstance)
+    {
+        foreach (var chunk in chunks)
+        {
+            if (chunk.spawnedInstance == chunkInstance)
+            {
+                chunk.roomCleared = true;
+                chunk.deadEnemyIds.Clear(); // Opcional: ya no hace falta conservar la lista
+                break;
+            }
+        }
+    }
+
+    void RemoveEnemies(GameObject root)
+    {
+        foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+        {
+            if (child != null && child.CompareTag(enemyTag))
+                Destroy(child.gameObject);
+        }
     }
 
     void UnloadChunk(ChunkInfo chunk)
     {
         if (chunk.spawnedInstance != null)
         {
-            // Libera la instancia del Addressable de la memoria
             Addressables.ReleaseInstance(chunk.spawnedInstance);
             chunk.spawnedInstance = null;
         }

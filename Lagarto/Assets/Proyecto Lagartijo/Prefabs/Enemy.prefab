@@ -137,7 +137,9 @@ MonoBehaviour:
   vel: 0.75
   margenLlegada: 0.05
   girar: 1
+  enCasoDeRondaFinal: {fileID: 0}
   distanciaDeteccion: 5
+  weakPointsRestantes: 1
 --- !u!1 &2982824279918106826
 GameObject:
   m_ObjectHideFlags: 0
