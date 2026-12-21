@@ -15,5 +15,6 @@ EditorBuildSettings:
     path: Assets/Proyecto Lagartijo/Scenes/Main.unity
     guid: a769fc9efed863646b75d37b4e09bbb1
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: d342b8920183765478d7780b5c6f6048, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
