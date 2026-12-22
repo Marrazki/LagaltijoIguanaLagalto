@@ -116,9 +116,10 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     public void Derrotar() //Función que mata a nuestro enemigo
     {
         if (derrotado) return; //Necesita condiciones externas del script de punto débil
+        derrotado = true;
 
         FinalRoomManager room = GetComponentInParent<FinalRoomManager>();
-        AddressableStreamer streamer = FindObjectOfType<AddressableStreamer>();
+        AddressableStreamer streamer = FindFirstObjectByType<AddressableStreamer>();
 
         if (streamer != null && room != null)
         {
@@ -130,6 +131,7 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
             room.OnEnemyDied();
         }
         //Y el enemigo c muere :v
+        gameObject.SetActive(false);
         Destroy(gameObject);
     }
 

@@ -11,7 +11,7 @@ public class FinalRoomManager : MonoBehaviour
 
     private void Start()
     {
-        streamer = FindObjectOfType<AddressableStreamer>();
+        streamer = FindFirstObjectByType<AddressableStreamer>();
         CountEnemies();
     }
 

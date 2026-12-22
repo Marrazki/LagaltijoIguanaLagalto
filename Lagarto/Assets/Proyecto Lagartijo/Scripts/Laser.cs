@@ -6,7 +6,6 @@ public class Laser : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("Hello world");
         Destroy(gameObject, 20f);
     }
 
@@ -17,7 +16,6 @@ public class Laser : MonoBehaviour
     }
     public void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("PEIO");
         Destroy(gameObject);
     }
 }
