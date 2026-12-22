@@ -7,7 +7,7 @@
             "id": "088f06a7-ead7-4a79-97fc-84438a4103f6",
             "actions": [
                 {
-                    "name": "MoveTeclado",
+                    "name": "Mover",
                     "type": "Value",
                     "id": "4ae45fd8-495e-44ca-8d45-92496df1ed63",
                     "expectedControlType": "Vector2",
@@ -20,6 +20,16 @@
                     "name": "Mirar",
                     "type": "Value",
                     "id": "bfe42c9f-37b7-4a79-9375-08f8d3e4aa84",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "MirarMando",
+                    "type": "Value",
+                    "id": "7b5e6f61-95b9-4e6a-878d-482ed592026a",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -55,7 +65,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveTeclado",
+                    "action": "Mover",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -66,7 +76,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveTeclado",
+                    "action": "Mover",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -77,7 +87,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveTeclado",
+                    "action": "Mover",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -88,7 +98,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveTeclado",
+                    "action": "Mover",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -99,9 +109,31 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveTeclado",
+                    "action": "Mover",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "347f8ab7-1856-4641-9d29-fd11e578786b",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Mover",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1846435d-901a-4a71-a564-ea6faaea016d",
+                    "path": "<Gamepad>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Mover",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 },
                 {
                     "name": "",
@@ -111,6 +143,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Mirar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c929a626-8d45-4a75-bfa4-e1240001f93c",
+                    "path": "<Gamepad>/rightStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MirarMando",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -127,8 +170,30 @@
                 },
                 {
                     "name": "",
+                    "id": "8b5ccf73-e6d7-42c6-bd06-31f74135c28c",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Disparar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "ff2c2e97-c0a8-4f8c-8c09-a7636b257dde",
                     "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Saltar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "973bc993-24b6-4f75-a5ae-b3cdf053cfa3",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

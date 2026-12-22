@@ -4,10 +4,13 @@ using UnityEngine.InputSystem;
 public class CamaraLagarto : MonoBehaviour
 {
     public float sensibilidad = 0.14f;
+    [Min(0f), Tooltip("Grados por segundo con el stick derecho al máximo.")]
+    public float velocidadGiroMando = 160f;
     public float distancia = 3.2f;
 
     Camera vista;
     Vector2 raton;
+    Vector2 stickDerecho;
     Vector3 arriba, frente;
     float inclinacion = -6f;
     int entorno;
@@ -23,6 +26,7 @@ public class CamaraLagarto : MonoBehaviour
     void OnEnable() => Cursor.lockState = CursorLockMode.Locked;
     void OnDisable() => Cursor.lockState = CursorLockMode.None;
     public void OnMirar(InputValue valor) => raton = valor.Get<Vector2>();
+    public void OnMirarMando(InputValue valor) => stickDerecho = valor.Get<Vector2>();
 
     void LateUpdate()
     {
@@ -33,8 +37,10 @@ public class CamaraLagarto : MonoBehaviour
 
         frente = Quaternion.FromToRotation(arriba, transform.up) * frente;
         arriba = transform.up;
-        frente = Quaternion.AngleAxis(raton.x * sensibilidad, arriba) * frente;
-        inclinacion = Mathf.Clamp(inclinacion - raton.y * sensibilidad, -86f, 86f);
+        // El ratón aporta un desplazamiento y el stick mantiene una velocidad angular.
+        Vector2 angulos = raton * sensibilidad + stickDerecho * (velocidadGiroMando * Time.deltaTime);
+        frente = Quaternion.AngleAxis(angulos.x, arriba) * frente;
+        inclinacion = Mathf.Clamp(inclinacion - angulos.y, -86f, 86f);
         raton = Vector2.zero;
 
         Quaternion giro = Quaternion.LookRotation(frente, arriba) * Quaternion.Euler(inclinacion, 0f, 0f);

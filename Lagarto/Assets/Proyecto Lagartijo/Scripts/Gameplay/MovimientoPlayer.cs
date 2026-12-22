@@ -31,15 +31,9 @@ public class MovimientoPlayer : MonoBehaviour
         altura = GetComponent<BoxCollider>().size.y * Mathf.Abs(transform.lossyScale.y) / 2f + 0.015f;
     }
 
-    public void OnMoveTeclado(InputValue valor)
+    public void OnMover(InputValue valor)
     {
         entrada = Vector2.ClampMagnitude(valor.Get<Vector2>(), 1f);
-        if (entrada.x > 0)
-            animador.SetFloat("Avance", entrada.x);
-        else
-            animador.SetFloat("Avance", entrada.y);
-
-
     }
 
     public void OnSaltar(InputValue valor)
@@ -73,7 +67,7 @@ public class MovimientoPlayer : MonoBehaviour
         normal = apoyado ? suelo.normal : Vector3.up;
         cuerpo.useGravity = !apoyado;
 
-        // Las teclas mueven al lagarto por la cara que tiene bajo las patas.
+        // El movimiento sigue la cámara y la superficie que pisa el lagarto.
         Vector3 derecha = Vector3.ProjectOnPlane(camara.transform.right, normal).normalized;
         Vector3 frente = Vector3.Cross(derecha, normal);
         Vector3 paso = (derecha * entrada.x + frente * entrada.y) * velocidad;
