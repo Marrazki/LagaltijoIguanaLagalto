@@ -15,6 +15,7 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     [Min(1)] public int weakPointsRestantes = 1;
 
     GameObject jugador;
+    Collider col;
     Vector3 posicionDetectada;
     bool yendoAPosicionDetectada;
 
@@ -25,6 +26,14 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
     {
         objActual = pB; //Empieza en A y va hacia B
         jugador = GameObject.FindWithTag("Player");
+        foreach (Collider c in GetComponents<Collider>())
+        {
+            if (!c.isTrigger)
+            {
+                col = c;
+                break;
+            }
+        }
     }
 
     void FixedUpdate()
@@ -59,7 +68,15 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
         }
 
         Vector3 direccion = desplazamiento.normalized;
-        transform.position = Vector3.MoveTowards(transform.position, destino, vel * Time.fixedDeltaTime);
+        Vector3 siguientePos = Vector3.MoveTowards(transform.position, destino, vel * Time.fixedDeltaTime);
+
+        if (yendoAPosicionDetectada && !HaySuelo(siguientePos))
+        {
+            yendoAPosicionDetectada = false;
+            return;
+        }
+
+        transform.position = siguientePos;
 
         if (yendoAPosicionDetectada && transform.position == destino)
         {
@@ -71,6 +88,19 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
             Quaternion rotacionDeseada = Quaternion.LookRotation(direccion, Vector3.up); //Guarda una rotación hacia dirección con Y como eje de giro
             transform.rotation = Quaternion.RotateTowards(transform.rotation, rotacionDeseada, 720f * Time.fixedDeltaTime); //Rota desde la rot actual a la deseada en 720º/s como minimo
         }
+    }
+
+    bool HaySuelo(Vector3 posicion)
+    {
+        float yOrigen = col != null ? col.bounds.min.y + 0.2f : posicion.y - 0.8f;
+        Vector3 origen = new Vector3(posicion.x, yOrigen, posicion.z);
+        RaycastHit[] hits = Physics.RaycastAll(origen, Vector3.down, 0.7f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        foreach (RaycastHit hit in hits)
+        {
+            if (!hit.transform.IsChildOf(transform) && !hit.collider.CompareTag("Player"))
+                return true;
+        }
+        return false;
     }
 
     public void RegistrarGolpeWeakPoint()
@@ -100,7 +130,7 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
             room.OnEnemyDied();
         }
         //Y el enemigo c muere :v
-        Destroy(gameObject); 
+        Destroy(gameObject);
     }
 
     void OnDrawGizmos() //Esta función solo sirve para ver como se mueve un enemigo en la escena, no el juego

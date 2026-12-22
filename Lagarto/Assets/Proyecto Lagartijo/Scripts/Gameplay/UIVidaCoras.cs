@@ -6,6 +6,7 @@ public class UIVidaCoras : MonoBehaviour
     public GameObject[] corazones;
     public TextMeshProUGUI textoEnemigos;
     public GameObject puertaFinal;
+    public AddressableStreamer streamer;
 
     void Update()
     {
@@ -28,6 +29,10 @@ public class UIVidaCoras : MonoBehaviour
     public void ActualizarTextoEnemigos()
     {
         int enemigosRestantes = FindObjectsByType<EnemyMovement>(FindObjectsSortMode.None).Length;
+        if (streamer != null)
+        {
+            enemigosRestantes += streamer.GetUnloadedEnemiesCount();
+        }
 
         if (textoEnemigos != null)
         {
