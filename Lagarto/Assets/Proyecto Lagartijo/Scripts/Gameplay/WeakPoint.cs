@@ -6,6 +6,7 @@ public class WeakPoint : MonoBehaviour
     public bool evitarMoverAlDerrotar = true;
 
     EnemyMovement enemy;
+    bool golpeado;
 
     void Awake() //Obtiene el script de EnemyMovement (donde se almacena la lógica)
     {
@@ -14,8 +15,10 @@ public class WeakPoint : MonoBehaviour
 
     public bool AlcanzadoPorLengua() //Si la lengua del player toca este weakPoint, esta variable se activará (pondrá true)
     {
-        if (!enemy) return false; //No devolverá nada si no hay enemigo
-        enemy.Derrotar(); //Mata al enemigo
+        if (!enemy || golpeado) return false; //No devolverá nada si no hay enemigo
+        golpeado = true;
+        enemy.RegistrarGolpeWeakPoint(); //Registra el impacto y mata al enemigo cuando no queden weakpoints
+        gameObject.SetActive(false);
         return evitarMoverAlDerrotar; //Devuelve si queremos que el player se enganche al enemigo
     }
 }

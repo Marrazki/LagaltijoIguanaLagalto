@@ -2,27 +2,38 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo mata si la variable "derrotado" se activa (la forma de matarlo se maneja en otro script)
 {
-    [Header("Recorrido sobre el suelo")] 
+    [Header("Recorrido sobre el suelo")]
     public Transform pA; //El enemigo se mueve en una línea recta de extremos A y B, con vel x, yendo y volviendo cada vez.
     public Transform pB;
     public float vel = 3f;
     public float margenLlegada = 0.05f; //Margen sobre el cual llega a A o B para que cambie de dirección
     public bool girar = true; //Orienta al enemigo cuando cambia de dirección
-
     [Header("Detección del jugador")]
     [Min(0f)] public float distanciaDeteccion = 5f;
 
+    [Header("Puntos débiles")]
+    [Min(1)] public int weakPointsRestantes = 1;
+
     GameObject jugador;
+    Collider col;
     Vector3 posicionDetectada;
     bool yendoAPosicionDetectada;
-     
+
     Transform objActual; //Tras llegar a A/B, fijará el otro punto como objetivo para ir hacia él
-    bool derrotado; 
+    bool derrotado;
 
     void Start()
     {
         objActual = pB; //Empieza en A y va hacia B
         jugador = GameObject.FindWithTag("Player");
+        foreach (Collider c in GetComponents<Collider>())
+        {
+            if (!c.isTrigger)
+            {
+                col = c;
+                break;
+            }
+        }
     }
 
     void FixedUpdate()
@@ -57,7 +68,15 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
         }
 
         Vector3 direccion = desplazamiento.normalized;
-        transform.position = Vector3.MoveTowards(transform.position, destino, vel * Time.fixedDeltaTime);
+        Vector3 siguientePos = Vector3.MoveTowards(transform.position, destino, vel * Time.fixedDeltaTime);
+
+        if (yendoAPosicionDetectada && !HaySuelo(siguientePos))
+        {
+            yendoAPosicionDetectada = false;
+            return;
+        }
+
+        transform.position = siguientePos;
 
         if (yendoAPosicionDetectada && transform.position == destino)
         {
@@ -71,12 +90,48 @@ public class EnemyMovement : MonoBehaviour //Script que mueve al enemigo y lo ma
         }
     }
 
+    bool HaySuelo(Vector3 posicion)
+    {
+        float yOrigen = col != null ? col.bounds.min.y + 0.2f : posicion.y - 0.8f;
+        Vector3 origen = new Vector3(posicion.x, yOrigen, posicion.z);
+        RaycastHit[] hits = Physics.RaycastAll(origen, Vector3.down, 0.7f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        foreach (RaycastHit hit in hits)
+        {
+            if (!hit.transform.IsChildOf(transform) && !hit.collider.CompareTag("Player"))
+                return true;
+        }
+        return false;
+    }
+
+    public void RegistrarGolpeWeakPoint()
+    {
+        if (derrotado) return;
+        weakPointsRestantes--;
+        if (weakPointsRestantes <= 0)
+        {
+            Derrotar();
+        }
+    }
+
     public void Derrotar() //Función que mata a nuestro enemigo
     {
         if (derrotado) return; //Necesita condiciones externas del script de punto débil
-        derrotado = true; //Derrotado pasa a verdad
+        derrotado = true;
 
+        FinalRoomManager room = GetComponentInParent<FinalRoomManager>();
+        AddressableStreamer streamer = FindFirstObjectByType<AddressableStreamer>();
+
+        if (streamer != null && room != null)
+        {
+            streamer.MarkEnemyDead(room.gameObject, gameObject.name);
+        }
+
+        if (room != null)
+        {
+            room.OnEnemyDied();
+        }
         //Y el enemigo c muere :v
+        gameObject.SetActive(false);
         Destroy(gameObject);
     }
 

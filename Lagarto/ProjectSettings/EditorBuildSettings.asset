@@ -11,9 +11,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Proyecto Lagartijo/Scenes/Menu.unity
     guid: 703dc655a26613b48a04e04d4641490c
-  - enabled: 1
+  - enabled: 0
     path: Assets/Proyecto Lagartijo/Scenes/Main.unity
     guid: a769fc9efed863646b75d37b4e09bbb1
+  - enabled: 1
+    path: Assets/Proyecto Lagartijo/Scenes/Level Design.unity
+    guid: d16f4f18a2a7ad346b100c8f1bd2a23a
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: d342b8920183765478d7780b5c6f6048, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

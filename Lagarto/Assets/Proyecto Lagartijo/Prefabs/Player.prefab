@@ -511,8 +511,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 2, z: 1.0000002}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.0000002, y: 1.8997245, z: 0.9774383}
+  m_Center: {x: 2.1959726e-17, y: 0.050137863, z: 0.00626722}
 --- !u!114 &8093822203082907198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -605,8 +605,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VidaPlayer
   vidasMaximas: 3
   tiempoInvulnerable: 0.8
+  alturaVacio: -10
   colorDano: {r: 1, g: 0, b: 0, a: 1}
   duracionFlashRojo: 0.2
+  uiCorazones: {fileID: 0}
   renderizador: {fileID: 6121910752013927008}
 --- !u!1 &7392645928338495708
 GameObject:
@@ -894,7 +896,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: c0e4e63dd74e06145b60cd6065053d50, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: d5eb3f4c043d0b148bb19cdbf51772bc, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
